@@ -1,0 +1,434 @@
+/* =========================================
+   ASSURE MED COMMAND CENTER
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+/* =========================================
+   APPLICATION LAYOUT
+========================================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 25px 15px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.brand {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.brand h2 {
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.sidebar-nav {
+    margin-top: 25px;
+}
+
+.sidebar-nav a {
+    display: block;
+    color: #d1d5db;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    transition: .2s;
+    font-size: 14px;
+}
+
+.sidebar-nav a:hover {
+    background: #1f2937;
+    color: white;
+}
+
+.sidebar-nav a.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+    padding: 35px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    color: #6b7280;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-area span {
+    font-size: 22px;
+}
+
+.user-area small {
+    display: block;
+    color: #6b7280;
+    margin-top: 3px;
+}
+
+/* =========================================
+   KPI CARDS
+========================================= */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.kpi-card span {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.kpi-card h2 {
+    font-size: 28px;
+    margin: 10px 0;
+    color: #111827;
+}
+
+.kpi-card small {
+    color: #9ca3af;
+}
+
+/* =========================================
+   PANELS
+========================================= */
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    margin-bottom: 25px;
+}
+
+.panel-header {
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 19px;
+}
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.quick-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quick-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.quick-actions button:hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.alert {
+    background: #f9fafb;
+    border-left: 4px solid #f59e0b;
+    padding: 15px;
+    color: #4b5563;
+}
+
+/* =========================================
+   WORK QUEUE
+========================================= */
+
+.work-list {
+    list-style: none;
+}
+
+.work-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.work-list li:last-child {
+    border-bottom: none;
+}
+
+.work-list strong {
+    color: #2563eb;
+}
+
+/* =========================================
+   REVENUE CYCLE
+========================================= */
+
+.workflow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.workflow div {
+    background: #f8fafc;
+    padding: 18px;
+    min-width: 90px;
+    border-radius: 10px;
+}
+
+.workflow div:first-line {
+    font-size: 25px;
+}
+
+.workflow span {
+    font-size: 24px;
+    color: #2563eb;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 20px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+}
+
+
+/* =========================================
+   REVENUE OPPORTUNITY FINDER
+========================================= */
+
+.opportunity-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.opportunity-metric {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.opportunity-metric span {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.opportunity-metric strong {
+    display: block;
+    color: #111827;
+    font-size: 25px;
+}
+
+.opportunity-metric small {
+    display: block;
+    color: #6b7280;
+    margin-top: 7px;
+}
+
+.opportunity-list {
+    list-style: none;
+}
+
+.opportunity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.opportunity-item:last-child {
+    border-bottom: none;
+}
+
+.opportunity-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.opportunity-item p {
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.opportunity-count {
+    flex-shrink: 0;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 700;
+}
+
+.opportunity-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.opportunity-link:hover {
+    text-decoration: underline;
+}
+
+.opportunity-note {
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
+.opportunity-empty {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 18px;
+    color: #4b5563;
+}
+
+@media (max-width: 1000px) {
+    .opportunity-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .opportunity-item {
+        align-items: flex-start;
+    }
+
+    .opportunity-metric strong {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Assure Med - Claims Center</title>
+
+    <link
+        rel="stylesheet"
+        href="claims-center.css">
+
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <div class="logo">
+        ASSURE MED
+    </div>
+
+    <nav>
+
+        <a href="dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="patients.html">
+            Patient Management
+        </a>
+
+        <a href="encounters.html">
+            Encounters
+        </a>
+
+        <a href="claim-rules.html">
+            Claim Guard
+        </a>
+
+        <a href="claim-audit.html">
+            Claim Audit
+        </a>
+
+        <a href="claims-center.html"
+           class="active">
+            Claims Center
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="claims-page">
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <div>
+
+            <h1>
+                📄 Claims Center
+            </h1>
+
+            <p>
+                Prepare, review, and manage claims through
+                the Assure Med revenue workflow.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+
+            <span>
+                Total Claims
+            </span>
+
+            <strong id="totalClaims">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="summary-card ready-card">
+
+            <span>
+                Ready
+            </span>
+
+            <strong id="readyClaims">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="summary-card review-card">
+
+            <span>
+                Human Review
+            </span>
+
+            <strong id="reviewClaims">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="summary-card blocked-card">
+
+            <span>
+                Blocked
+            </span>
+
+            <strong id="blockedClaims">
+                0
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="search-card">
+
+        <input
+            type="text"
+            id="claimSearch"
+            placeholder="Search by patient, payer, CPT, or status...">
+
+    </section>
+
+
+    <!-- CLAIM QUEUE -->
+
+    <section class="claims-card">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Claim Queue
+                </h2>
+
+                <p>
+                    Claims available for preparation and review.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Patient
+                        </th>
+
+                        <th>
+                            Payer
+                        </th>
+
+                        <th>
+                            CPT
+                        </th>
+
+                        <th>
+                            Charge
+                        </th>
+
+                        <th>
+                            Claim Guard
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="claimsTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- ==========================================
+     CLAIM DETAILS MODAL
+========================================== -->
+
+<div
+    id="claimDetailsModal"
+    class="claim-modal"
+    style="display: none;"
+>
+
+    <div class="claim-modal-content">
+
+        <div class="claim-modal-header">
+
+            <div>
+
+                <h2>
+                    📄 Claim Details
+                </h2>
+
+                <p>
+                    Review claim information and workflow status.
+                </p>
+
+            </div>
+
+
+            <button
+                id="closeClaimModal"
+                class="claim-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="claimDetailsContent">
+
+        </div>
+
+
+        <div class="claim-modal-footer">
+
+            <button
+                id="closeClaimModalBottom"
+                class="secondary"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="claims-center.js"></script>
+
+</body>
+
+</html>

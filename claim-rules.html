@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Assure Med - Claim Guard Rules</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .rules-page {
+            padding: 40px 50px;
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .rules-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .rules-header h1 {
+            color: #0F4C81;
+            margin-bottom: 8px;
+        }
+
+        .rules-header p {
+            color: #667085;
+        }
+
+        .rules-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+            margin-bottom: 25px;
+        }
+
+        .rules-card h2 {
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .rules-card-description {
+            color: #667085;
+            margin-bottom: 25px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .rule-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rule-field label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #344054;
+        }
+
+        .rule-field input,
+        .rule-field select,
+        .rule-field textarea {
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .rule-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .requirement-box {
+            background: #f8fafc;
+            border: 1px solid #dbe3ef;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .requirement-box h3 {
+            color: #0F4C81;
+            margin-bottom: 15px;
+        }
+
+        .requirement-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .requirement-option input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .verification-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+        }
+
+        .verification-box h3 {
+            color: #0F4C81;
+            margin-bottom: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .primary-btn {
+            background: #4169e1;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #4169e1;
+            border: 1px solid #4169e1;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .rules-table th {
+            background: #f4f7fb;
+            text-align: left;
+            padding: 14px;
+        }
+
+        .rules-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+
+            .rules-page {
+                padding: 25px;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<main class="rules-page">
+
+
+    <section class="rules-header">
+
+        <div>
+
+            <h1>
+                🛡️ Claim Guard Verification Center
+            </h1>
+
+            <p>
+                Create and manage verified payer and CPT requirement rules.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         CREATE RULE
+    ====================================== -->
+
+    <section class="rules-card">
+
+        <h2>
+            Add Verified Requirement Rule
+        </h2>
+
+        <p class="rules-card-description">
+            Only enter requirements that have been independently verified.
+        </p>
+
+
+        <form id="claimRuleForm">
+
+
+            <div class="rules-grid">
+
+
+                <div class="rule-field">
+
+                    <label for="rulePayer">
+                        Payer
+                    </label>
+
+                    <input
+                        type="text"
+                        id="rulePayer"
+                        placeholder="Example: Aetna"
+                        required>
+
+                </div>
+
+
+                <div class="rule-field">
+
+                    <label for="ruleCpt">
+                        CPT / Procedure Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ruleCpt"
+                        placeholder="Example: 90834"
+                        required>
+
+                </div>
+
+
+                <div class="rule-field">
+
+                    <label for="verificationDate">
+                        Verification Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="verificationDate"
+                        required>
+
+                </div>
+
+
+                <div class="rule-field">
+
+                    <label for="verificationSource">
+                        Verification Source
+                    </label>
+
+                    <select
+                        id="verificationSource"
+                        required>
+
+                        <option value="">
+                            Select source
+                        </option>
+
+                        <option value="Payer Documentation">
+                            Payer Documentation
+                        </option>
+
+                        <option value="Payer Portal">
+                            Payer Portal
+                        </option>
+
+                        <option value="Payer Representative">
+                            Payer Representative
+                        </option>
+
+                        <option value="Provider Contract">
+                            Provider Contract
+                        </option>
+
+                        <option value="Other Verified Source">
+                            Other Verified Source
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- REQUIREMENTS -->
+
+            <div class="requirement-box">
+
+                <h3>
+                    Verified Claim Requirements
+                </h3>
+
+
+                <div class="requirement-option">
+
+                    <input
+                        type="checkbox"
+                        id="referralRequired">
+
+                    <label for="referralRequired">
+                        Referral Required
+                    </label>
+
+                </div>
+
+
+                <div class="requirement-option">
+
+                    <input
+                        type="checkbox"
+                        id="priorAuthorizationRequired">
+
+                    <label for="priorAuthorizationRequired">
+                        Prior Authorization Required
+                    </label>
+
+                </div>
+
+
+                <div class="requirement-option">
+
+                    <input
+                        type="checkbox"
+                        id="precertificationRequired">
+
+                    <label for="precertificationRequired">
+
+                        Precertification Required
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- VERIFICATION -->
+
+            <div class="verification-box">
+
+                <h3>
+                    Verification Documentation
+                </h3>
+
+
+                <div class="rule-field">
+
+                    <label for="verificationNotes">
+                        Verification Notes
+                    </label>
+
+                    <textarea
+                        id="verificationNotes"
+                        placeholder="Document what was verified and any important details."></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="reset"
+                    class="secondary-btn">
+
+                    Clear
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Verified Rule
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================
+         SAVED RULES
+    ====================================== -->
+
+    <section class="rules-card">
+
+        <h2>
+            Verified Claim Guard Rules
+        </h2>
+
+        <p class="rules-card-description">
+            These rules are available to Claim Guard.
+        </p>
+
+
+        <div style="overflow-x:auto;">
+
+            <table class="rules-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Payer
+                        </th>
+
+                        <th>
+                            CPT
+                        </th>
+
+                        <th>
+                            Referral
+                        </th>
+
+                        <th>
+                            Prior Authorization
+                        </th>
+
+                        <th>
+                            Precertification
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="claimRulesTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<script src="claim-rules-manager.js"></script>
+
+
+</body>
+
+</html>

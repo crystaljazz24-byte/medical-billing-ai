@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assure Med | Payment Posting</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .payment-page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .payment-page h1 {
+            margin-bottom: 8px;
+        }
+
+        .payment-subtitle {
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .payment-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .payment-metric,
+        .payment-panel {
+            background: #fff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+        }
+
+        .payment-metric span {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .payment-metric strong {
+            font-size: 26px;
+            color: #1e3a5f;
+        }
+
+        .payment-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .payment-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .payment-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .payment-field label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .payment-field input,
+        .payment-field select,
+        .payment-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 11px;
+            font: inherit;
+            background: #fff;
+        }
+
+        .payment-field textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .payment-button {
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .payment-button:hover {
+            background: #1d4ed8;
+        }
+
+        .payment-button.secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .payment-message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .payment-table-wrap {
+            overflow-x: auto;
+        }
+
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .payment-table th,
+        .payment-table td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .payment-table th {
+            background: #f1f5f9;
+        }
+
+        .payment-note {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 760px) {
+            .payment-metrics,
+            .payment-form {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-field.full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="payment-page" style="padding: 28px;">
+        <header style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+            <div>
+                <h1>💳 Payment Posting</h1>
+                <p class="payment-subtitle">
+                    Record and review payments associated with saved claims.
+                </p>
+            </div>
+            <a href="dashboard.html">← Back to Dashboard</a>
+        </header>
+
+        <section class="payment-metrics">
+            <div class="payment-metric">
+                <span>Total Payments Recorded</span>
+                <strong id="payment-total">$0.00</strong>
+            </div>
+            <div class="payment-metric">
+                <span>Payment Entries</span>
+                <strong id="payment-count">0</strong>
+            </div>
+            <div class="payment-metric">
+                <span>Claims Available</span>
+                <strong id="payment-claim-count">0</strong>
+            </div>
+        </section>
+
+        <section class="payment-panel" style="margin-bottom:24px;">
+            <h2>Record a Payment</h2>
+            <p class="payment-note">
+                Enter a payment actually received or verified from a remittance.
+                Do not enter estimated or assumed payments.
+            </p>
+
+            <form id="payment-form" class="payment-form">
+                <div class="payment-field full-width">
+                    <label for="payment-claim">Associated Claim</label>
+                    <select id="payment-claim" required>
+                        <option value="">Loading saved claims...</option>
+                    </select>
+                </div>
+
+                <div class="payment-field">
+                    <label for="payment-date">Payment Date</label>
+                    <input type="date" id="payment-date" required>
+                </div>
+
+                <div class="payment-field">
+                    <label for="payment-amount">Payment Amount ($)</label>
+                    <input
+                        type="number"
+                        id="payment-amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="0.00"
+                    >
+                </div>
+
+                <div class="payment-field">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" required>
+                        <option value="">Select method</option>
+                        <option value="ERA/EFT">ERA / EFT</option>
+                        <option value="Check">Check</option>
+                        <option value="Patient Payment">Patient Payment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="payment-field">
+                    <label for="payment-reference">Reference Number</label>
+                    <input
+                        type="text"
+                        id="payment-reference"
+                        maxlength="100"
+                        placeholder="EFT, check, or remittance reference"
+                    >
+                </div>
+
+                <div class="payment-field full-width">
+                    <label for="payment-notes">Notes (optional)</label>
+                    <textarea
+                        id="payment-notes"
+                        maxlength="1000"
+                        placeholder="Non-sensitive posting notes"
+                    ></textarea>
+                </div>
+
+                <div class="payment-field full-width">
+                    <button class="payment-button" type="submit">
+                        Save Payment
+                    </button>
+                </div>
+            </form>
+
+            <div
+                id="payment-message"
+                class="payment-message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+        </section>
+
+        <section class="payment-panel">
+            <h2>Payment History</h2>
+            <div class="payment-table-wrap">
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Claim</th>
+                            <th>Patient</th>
+                            <th>Method</th>
+                            <th>Reference</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payment-history">
+                        <tr>
+                            <td colspan="6">Loading payment records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="payment-note">
+                This first version stores payment entries in this browser.
+                It is not yet connected to a clearinghouse, ERA, or bank feed.
+                Do not enter real patient information into this demo.
+            </p>
+        </section>
+    </main>
+
+    <script src="payment-posting.js"></script>
+</body>
+</html>

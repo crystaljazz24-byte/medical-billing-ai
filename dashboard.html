@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Assure Med | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <h2>ASSURE MED</h2>
+
+                <span>Technologies</span>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="active">
+                    🏠 Dashboard
+                </a>
+
+                <a href="patients.html">
+    👥 Patient Management
+</a>
+
+                <a href="#">
+                    📅 Scheduling
+                </a>
+
+               <a href="encounters.html">
+    🩺 Encounters
+</a>
+
+                <a href="#">
+                    🛡 Credentialing
+                </a>
+
+                <a href="claim-rules.html">
+    🛡️ Claim Guard
+</a>
+
+                <a href="claims-center.html">
+                    📄 Claims Center
+                </a>
+
+               <a href="payment-posting.html">
+    💳 Payment Posting
+</a>
+
+               <a href="accounts-receivable.html">
+    🏦 Accounts Receivable
+</a>
+
+                <a href="#">
+                    📈 Revenue Analytics
+                </a>
+
+                <a href="#">
+                    📊 Reports
+                </a>
+                
+<a href="administration.html">
+    ⚙ Administration
+</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <h1>Good Morning, Crystal</h1>
+
+                    <p>
+                        Welcome to your Assure Med Command Center.
+                    </p>
+
+                </div>
+
+                <div class="user-area">
+
+                    <span>🔔</span>
+
+                    <div>
+                        <strong>Crystal</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+           
+<!-- KPI Cards -->
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <span>Total Claim Charges</span>
+        <h2 id="kpi-total-charges">$0.00</h2>
+        <small>All saved claims; not payments received</small>
+    </div>
+
+    <div class="kpi-card">
+        <span>Total Claims</span>
+        <h2 id="kpi-total-claims">0</h2>
+        <small>All saved claim records</small>
+    </div>
+
+    <div class="kpi-card">
+        <span>Claims Needing Attention</span>
+        <h2 id="kpi-attention-claims">0</h2>
+        <small>Review, blocked, or rejected</small>
+    </div>
+
+    <div class="kpi-card">
+        <span>Awaiting Submission</span>
+        <h2 id="kpi-ready-claims">0</h2>
+        <small>Ready or prepared claims</small>
+    </div>
+
+</section>
+
+            <!-- Quick Actions -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>Quick Actions</h2>
+
+                </div>
+
+               <div class="quick-actions">
+
+    <button type="button" onclick="window.location.href='patients.html'">
+        + New Patient
+    </button>
+
+    <button type="button" onclick="window.location.href='claims-center.html'">
+        + New Claim
+    </button>
+
+    <button type="button" onclick="window.location.href='payment-posting.html'">
+        + Post Payment
+    </button>
+
+    <button type="button" onclick="window.location.href='administration.html'">
+        🛡 Credential Provider
+    </button>
+
+    <button type="button" onclick="window.location.href='accounts-receivable.html'">
+        📊 Run Report
+    </button>
+
+</div>
+
+</section>
+
+            
+<!-- REVENUE OPPORTUNITY FINDER -->
+<section class="panel" id="revenue-opportunity-finder">
+    <div class="panel-header">
+        <h2>Revenue Opportunity Finder</h2>
+    </div>
+
+    <p class="opportunity-note">
+        Prioritize claims that need review or correction.
+        Amounts represent claim charges, not confirmed outstanding balances.
+    </p>
+
+    <div class="opportunity-summary">
+        <div class="opportunity-metric">
+            <span>Claims Needing Attention</span>
+            <strong id="opportunity-attention-count">0</strong>
+            <small>Review, blocked, or rejected</small>
+        </div>
+
+        <div class="opportunity-metric">
+            <span>Charges Needing Attention</span>
+            <strong id="opportunity-attention-charges">$0.00</strong>
+            <small>Associated claim charges</small>
+        </div>
+
+        <div class="opportunity-metric">
+            <span>Awaiting Submission</span>
+            <strong id="opportunity-ready-count">0</strong>
+            <small>Ready or prepared claims</small>
+        </div>
+    </div>
+
+    <h3>Recommended Next Actions</h3>
+
+    <ul class="opportunity-list" id="opportunity-list">
+        <li class="opportunity-empty">
+            Loading claim opportunities...
+        </li>
+    </ul>
+
+    <p class="opportunity-note" id="opportunity-data-note">
+        Reading claim records from this browser.
+    </p>
+
+    <a class="opportunity-link" href="claims-center.html">
+        Open Claims Center →
+    </a>
+</section>
+
+            <!-- Alerts -->
+
+            <section class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>Alerts</h2>
+
+                    </div>
+
+                    
+<div class="alert" id="dashboard-alerts">
+    Checking claims for alerts...
+</div>
+
+
+                </div>
+
+
+                <!-- Work Queue -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>Today's Work Queue</h2>
+
+                    </div>
+
+                    
+<ul class="work-list">
+    <li>
+        <span>Claims Awaiting Submission</span>
+        <strong id="queue-awaiting-submission">0</strong>
+    </li>
+    <li>
+        <span>Payments to Post</span>
+        <strong id="queue-payments-to-post">—</strong>
+    </li>
+    <li>
+        <span>Claims Needing Follow-up</span>
+        <strong id="queue-needing-follow-up">0</strong>
+    </li>
+    <li>
+        <span>Credentialing Tasks</span>
+        <strong>—</strong>
+    </li>
+</ul>
+                </div>
+
+            </section>
+
+
+            <!-- Revenue Cycle -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>Revenue Cycle</h2>
+
+                </div>
+
+                <div class="workflow">
+
+                    <div>👤<br><strong>Patient</strong></div>
+
+                    <span>→</span>
+
+                    <div>🛡️<br><strong>Insurance</strong></div>
+
+                    <span>→</span>
+
+                    <div>🩺<br><strong>Encounter</strong></div>
+
+                    <span>→</span>
+
+                    <div>📄<br><strong>Claim</strong></div>
+
+                    <span>→</span>
+
+                    <div>💳<br><strong>Payment</strong></div>
+
+                    <span>→</span>
+
+                    <div>📊<br><strong>Revenue</strong></div>
+
+                </div>
+
+            </section>
+            
+</main>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+
+</html>

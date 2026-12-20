@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assure Med | Patients</title>
+
+    <link rel="stylesheet" href="patients.css">
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <h2>ASSURE MED</h2>
+
+                <span>Technologies</span>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+    <a href="dashboard.html">
+        🏠 Dashboard
+    </a>
+
+    <a href="patients.html">
+        👥 Patient Management
+    </a>
+
+    <a href="encounters.html">
+        🩺 Encounters
+    </a>
+
+    <a href="#">
+        🛡 Credentialing
+    </a>
+
+    <a href="#">
+        📄 Claims Center
+    </a>
+
+    <a href="#">
+        💳 Payment Posting
+    </a>
+
+    <a href="#">
+        🏦 Accounts Receivable
+    </a>
+
+    <a href="#">
+        📈 Revenue Analytics
+    </a>
+
+    <a href="#">
+        📊 Reports
+    </a>
+
+    <a href="#">
+        ⚙ Administration
+    </a>
+
+</nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <h1>Patient Management</h1>
+
+                    <p>
+                        Manage patient demographics, insurance, and account information.
+                    </p>
+
+                </div>
+
+                <button
+                    class="new-patient-btn"
+                    id="newPatientBtn">
+
+                    + New Patient
+
+                </button>
+
+            </header>
+
+
+            <!-- SEARCH -->
+
+            <section class="search-panel">
+
+                <div class="search-box">
+
+                    <span>🔎</span>
+
+                    <input
+                        type="text"
+                        id="patientSearch"
+                        placeholder="Search by patient name, DOB, or insurance...">
+
+                </div>
+
+            </section>
+
+
+            <!-- PATIENT TABLE -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Patients</h2>
+
+                        <p id="patientCount">
+                            0 patients
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Patient</th>
+
+                                <th>DOB</th>
+
+                                <th>Insurance</th>
+
+                                <th>Phone</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="patientTableBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- PATIENT FORM -->
+
+            <section
+                class="patient-form-panel"
+                id="patientFormPanel"
+                style="display:none;">
+
+                <div class="panel-header">
+
+                    <h2>Add New Patient</h2>
+
+                    <button
+                        class="close-btn"
+                        id="closePatientForm">
+
+                        ✕
+
+                    </button>
+
+                </div>
+
+
+                <form id="patientForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="firstName">
+                                First Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="firstName"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="lastName">
+                                Last Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="lastName"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dob">
+                                Date of Birth
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dob"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="insurance">
+                                Insurance
+                            </label>
+
+                            <input
+                                type="text"
+                                id="insurance"
+                                placeholder="Example: Aetna"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+    <label for="memberId">
+        Member ID
+    </label>
+
+    <input
+        type="text"
+        id="memberId"
+        placeholder="Insurance member ID">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="groupNumber">
+        Group Number
+    </label>
+
+    <input
+        type="text"
+        id="groupNumber"
+        placeholder="Insurance group number">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="relationship">
+        Subscriber Relationship
+    </label>
+
+    <select id="relationship">
+
+        <option value="Self">
+            Self
+        </option>
+
+        <option value="Spouse">
+            Spouse
+        </option>
+
+        <option value="Child">
+            Child
+        </option>
+
+        <option value="Other">
+            Other
+        </option>
+
+    </select>
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="effectiveDate">
+        Effective Date
+    </label>
+
+    <input
+        type="date"
+        id="effectiveDate">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="payerPhone">
+        Payer Phone
+    </label>
+
+    <input
+        type="tel"
+        id="payerPhone"
+        placeholder="Insurance payer phone">
+
+</div>
+
+<div class="form-group">
+
+    <label for="eligibilityStatus">
+        Eligibility Status
+    </label>
+
+    <select id="eligibilityStatus">
+
+        <option value="Not Verified">
+            Not Verified
+        </option>
+
+        <option value="Verified">
+            Verified
+        </option>
+
+        <option value="Inactive">
+            Inactive
+        </option>
+
+        <option value="Pending">
+            Pending
+        </option>
+
+    </select>
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="verifiedDate">
+        Verification Date
+    </label>
+
+    <input
+        type="date"
+        id="verifiedDate">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="terminationDate">
+        Termination Date
+    </label>
+
+    <input
+        type="date"
+        id="terminationDate">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="copay">
+        Copay
+    </label>
+
+    <input
+        type="number"
+        id="copay"
+        min="0"
+        step="0.01"
+        placeholder="0.00">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="coinsurance">
+        Coinsurance %
+    </label>
+
+    <input
+        type="number"
+        id="coinsurance"
+        min="0"
+        max="100"
+        step="0.01"
+        placeholder="0">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="deductible">
+        Deductible
+    </label>
+
+    <input
+        type="number"
+        id="deductible"
+        min="0"
+        step="0.01"
+        placeholder="0.00">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="deductibleRemaining">
+        Deductible Remaining
+    </label>
+
+    <input
+        type="number"
+        id="deductibleRemaining"
+        min="0"
+        step="0.01"
+        placeholder="0.00">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="eligibilitySource">
+        Eligibility Source
+    </label>
+
+    <select id="eligibilitySource">
+
+        <option value="Manual Verification">
+            Manual Verification
+        </option>
+
+        <option value="Payer Portal">
+            Payer Portal
+        </option>
+
+        <option value="Clearinghouse">
+            Clearinghouse
+        </option>
+
+        <option value="Electronic 270/271">
+            Electronic 270/271
+        </option>
+
+    </select>
+
+</div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            id="cancelPatient">
+
+                            Cancel
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+
+                            Save Patient
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- PATIENT DETAILS -->
+
+            <section
+                class="patient-details-panel"
+                id="patientDetailsPanel"
+                style="display:none;">
+
+                <div class="panel-header">
+
+                    <h2>Patient Profile</h2>
+
+                    <button
+                        class="close-btn"
+                        id="closePatientDetails">
+
+                        ✕
+
+                    </button>
+
+                </div>
+
+                <div id="patientDetails"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="patients.js"></script>
+
+</body>
+
+</html>

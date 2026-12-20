@@ -1,0 +1,12 @@
+{
+  "name": "assure-med",
+  "version": "1.0.0",
+  "description": "Assure Med Revenue Cycle Management Demo",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

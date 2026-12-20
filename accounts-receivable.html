@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts Receivable | Assure Med</title>
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <style>
+        .ar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .ar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ar-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ar-card, .ar-panel {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .ar-card h3 {
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .ar-value {
+            font-size: 27px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .ar-note {
+            font-size: 13px;
+            color: var(--muted-text, #666);
+            margin-top: 8px;
+        }
+
+        .ar-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ar-toolbar input, .ar-toolbar select {
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            min-width: 180px;
+        }
+
+        .ar-table-wrap {
+            overflow-x: auto;
+        }
+
+        .ar-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        .ar-table th, .ar-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .ar-table th {
+            background: var(--table-header-bg, #f3f4f6);
+        }
+
+        .ar-status {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 9px;
+            font-size: 12px;
+            background: #e8eefc;
+        }
+
+        .ar-message {
+            padding: 12px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            background: #edf5ff;
+        }
+
+        .ar-empty {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .ar-container { padding: 14px; }
+            .ar-value { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="ar-container">
+        <header class="ar-header">
+            <div>
+                <h1>Accounts Receivable</h1>
+                <p>Monitor outstanding claim balances and follow-up priorities.</p>
+            </div>
+            <a href="index.html">← Back to Dashboard</a>
+        </header>
+
+        <div class="ar-message">
+            <strong>Demo mode:</strong>
+            Balances are estimates based on saved claim charges and posted
+            payments. Adjustments, contractual allowances, and payer
+            adjudication are not yet included.
+        </div>
+
+        <div id="ar-error" role="alert" hidden></div>
+
+        <section class="ar-cards" aria-label="Accounts receivable summary">
+            <article class="ar-card">
+                <h3>Outstanding AR</h3>
+                <div class="ar-value" id="ar-total">$0.00</div>
+                <div class="ar-note">Positive estimated balances</div>
+            </article>
+
+            <article class="ar-card">
+                <h3>Open Claims</h3>
+                <div class="ar-value" id="ar-open-count">0</div>
+                <div class="ar-note">Claims with an outstanding balance</div>
+            </article>
+
+            <article class="ar-card">
+                <h3>Over 30 Days</h3>
+                <div class="ar-value" id="ar-over-30">$0.00</div>
+                <div class="ar-note">Outstanding balances aged over 30 days</div>
+            </article>
+
+            <article class="ar-card">
+                <h3>Overpayments to Review</h3>
+                <div class="ar-value" id="ar-credit-total">$0.00</div>
+                <div class="ar-note">Payments exceeding the original charge</div>
+            </article>
+        </section>
+
+        <section class="ar-panel">
+            <h2>Claim Balances</h2>
+
+            <div class="ar-toolbar">
+                <input
+                    type="search"
+                    id="ar-search"
+                    placeholder="Search claim, patient, or payer"
+                    aria-label="Search claims"
+                >
+
+                <select id="ar-aging-filter" aria-label="Filter by age">
+                    <option value="all">All aging categories</option>
+                    <option value="0-30">0–30 days</option>
+                    <option value="31-60">31–60 days</option>
+                    <option value="61-90">61–90 days</option>
+                    <option value="90+">Over 90 days</option>
+                    <option value="credit">Credit balance review</option>
+                </select>
+
+                <button type="button" id="ar-refresh">Refresh Data</button>
+                <button type="button" id="ar-export">Export CSV</button>
+            </div>
+
+            <p class="ar-note">
+                Aging is calculated from service date for this demo.
+                It is not yet a payer-specific days-in-AR calculation.
+            </p>
+
+            <div class="ar-table-wrap">
+                <table class="ar-table">
+                    <thead>
+                        <tr>
+                            <th>Claim</th>
+                            <th>Patient</th>
+                            <th>Payer</th>
+                            <th>Service Date</th>
+                            <th>Charge</th>
+                            <th>Payments</th>
+                            <th>Est. Balance</th>
+                            <th>Age</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ar-table-body"></tbody>
+                </table>
+            </div>
+
+            <p id="ar-empty" class="ar-empty" hidden>
+                No claims match this filter.
+            </p>
+        </section>
+
+        
+<section class="ar-panel" style="margin-top: 24px;">
+    <h2>AR Follow-Up Work Queue</h2>
+    <p class="ar-note">
+        Record claim follow-ups, outcomes, and next actions.
+        Follow-up records are saved in this browser for the demo.
+    </p>
+
+    <form id="ar-followup-form">
+        <div class="ar-toolbar">
+            <label>
+                Claim
+                <select id="followup-claim" required>
+                    <option value="">Select a claim</option>
+                </select>
+            </label>
+
+            <label>
+                Next Follow-Up Date
+                <input id="followup-date" type="date" required>
+            </label>
+
+            <label>
+                Status
+                <select id="followup-status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Waiting on Payer">Waiting on Payer</option>
+                    <option value="Escalated">Escalated</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="ar-toolbar">
+            <label>
+                Last Contact Date
+                <input id="followup-contact-date" type="date">
+            </label>
+
+            <label style="flex: 1; min-width: 220px;">
+                Payer Reference Number
+                <input
+                    id="followup-reference"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Optional reference number"
+                >
+            </label>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+            <label for="followup-notes">Contact Outcome / Notes</label>
+            <textarea
+                id="followup-notes"
+                rows="3"
+                maxlength="2000"
+                style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px;"
+                placeholder="Record the response and next steps. Avoid sensitive patient information."
+            ></textarea>
+        </div>
+
+        <button type="submit" id="followup-save-button">
+            Save Follow-Up
+        </button>
+
+        <button type="button" id="followup-cancel-button" hidden>
+            Cancel Edit
+        </button>
+
+        <p id="followup-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="ar-table-wrap" style="margin-top: 20px;">
+        <table class="ar-table">
+            <thead>
+                <tr>
+                    <th>Claim</th>
+                    <th>Patient</th>
+                    <th>Payer</th>
+                    <th>Next Follow-Up</th>
+                    <th>Status</th>
+                    <th>Last Contact</th>
+                    <th>Notes / Outcome</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ar-followup-body"></tbody>
+        </table>
+    </div>
+
+    <p id="ar-followup-empty" class="ar-empty">
+        No follow-up tasks have been recorded.
+    </p>
+</section>
+</main>
+
+    <script src="accounts-receivable.js"></script>
+</body>
+</html>

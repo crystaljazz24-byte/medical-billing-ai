@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Assure Med - Claim Guard Audit</title>
+
+    <link
+        rel="stylesheet"
+        href="claim-audit.css">
+
+</head>
+
+<body>
+
+    <header class="top-header">
+
+        <div class="logo">
+            ASSURE MED
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="patients.html">
+                Patient Management
+            </a>
+
+            <a href="encounters.html">
+                Encounters
+            </a>
+
+            <a href="claim-rules.html">
+                Claim Guard
+            </a>
+
+            <a href="claim-audit.html"
+               class="active">
+                Claim Audit
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="audit-page">
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    🛡️ Claim Guard Audit
+                </h1>
+
+                <p>
+                    Review the history of Claim Guard decisions
+                    and verified payer requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <section class="search-card">
+
+            <input
+                type="text"
+                id="auditSearch"
+                placeholder="Search by patient, payer, CPT, or decision...">
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <span>
+                    Total Audits
+                </span>
+
+                <strong id="totalAudits">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card clear-card">
+
+                <span>
+                    Clear
+                </span>
+
+                <strong id="clearAudits">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card review-card">
+
+                <span>
+                    Human Review
+                </span>
+
+                <strong id="reviewAudits">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card blocked-card">
+
+                <span>
+                    Blocked
+                </span>
+
+                <strong id="blockedAudits">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- AUDIT TABLE -->
+
+        <section class="audit-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Claim Guard Audit History
+                    </h2>
+
+                    <p>
+                        Every Claim Guard check is recorded
+                        for review.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Patient
+                            </th>
+
+                            <th>
+                                Payer
+                            </th>
+
+                            <th>
+                                CPT
+                            </th>
+
+                            <th>
+                                Decision
+                            </th>
+
+                            <th>
+                                Verification
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="auditTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+  <!-- ==========================================
+     CLAIM AUDIT DETAILS MODAL
+========================================== -->
+
+<div
+    id="auditDetailsModal"
+    class="audit-modal"
+    style="display: none;"
+>
+
+    <div class="audit-modal-content">
+
+        <div class="audit-modal-header">
+
+            <div>
+                <h2>🛡️ Claim Guard Audit Details</h2>
+
+                <p>
+                    Detailed verification and Claim Guard decision record.
+                </p>
+            </div>
+
+            <button
+                id="closeAuditModal"
+                class="audit-modal-close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="auditDetailsContent">
+        </div>
+
+
+        <div class="audit-modal-footer">
+
+            <button
+                id="closeAuditModalBottom"
+                class="secondary"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOAD JAVASCRIPT LAST -->
+
+<script src="claim-audit.js"></script>
+
+
+</body>
+
+</html>
+

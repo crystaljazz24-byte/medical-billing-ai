@@ -1,0 +1,349 @@
+/* ==========================================
+   ASSURE MED CLAIM GUARD AUDIT
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+
+/* ==========================================
+   TOP HEADER
+   ========================================== */
+
+.top-header {
+    height: 78px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0F4C81;
+}
+
+.top-header nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.top-header nav a {
+    text-decoration: none;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.top-header nav a:hover {
+    color: #4169e1;
+}
+
+.top-header nav a.active {
+    color: #4169e1;
+}
+
+
+/* ==========================================
+   PAGE
+   ========================================== */
+
+.audit-page {
+    padding: 40px;
+    min-height: calc(100vh - 78px);
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    color: #0F4C81;
+    font-size: 36px;
+}
+
+.page-header p {
+    margin: 0;
+    color: #667085;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   SEARCH
+   ========================================== */
+
+.search-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+}
+
+.search-card input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.search-card input:focus {
+    outline: none;
+    border-color: #4169e1;
+}
+
+
+/* ==========================================
+   SUMMARY CARDS
+   ========================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+    border-left: 5px solid #0F4C81;
+}
+
+.summary-card span {
+    display: block;
+    color: #667085;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.summary-card strong {
+    display: block;
+    color: #0F4C81;
+    font-size: 30px;
+}
+
+.clear-card {
+    border-left-color: #16a34a;
+}
+
+.clear-card strong {
+    color: #16a34a;
+}
+
+.review-card {
+    border-left-color: #eab308;
+}
+
+.review-card strong {
+    color: #ca8a04;
+}
+
+.blocked-card {
+    border-left-color: #dc2626;
+}
+
+.blocked-card strong {
+    color: #dc2626;
+}
+
+
+/* ==========================================
+   AUDIT CARD
+   ========================================== */
+
+.audit-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
+}
+
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    margin: 0 0 6px;
+    color: #1f2937;
+}
+
+.section-header p {
+    margin: 0;
+    color: #667085;
+}
+
+
+/* ==========================================
+   TABLE
+   ========================================== */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background: #f4f7fb;
+    text-align: left;
+    padding: 14px;
+    color: #344054;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+tbody td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #344054;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+
+/* ==========================================
+   DECISION BADGES
+   ========================================== */
+
+.audit-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.audit-clear {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.audit-review {
+    background: #fef9c3;
+    color: #a16207;
+}
+
+.audit-blocked {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* ==========================================
+   VERIFICATION STATUS
+   ========================================== */
+
+.verification-status {
+    color: #15803d;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   VIEW BUTTON
+   ========================================== */
+
+.view-audit-btn {
+    border: none;
+    background: #eef4ff;
+    color: #2457d6;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.view-audit-btn:hover {
+    background: #dbeafe;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: #667085;
+}
+
+.empty-state strong {
+    display: block;
+    color: #344054;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .top-header {
+        padding: 0 20px;
+    }
+
+    .top-header nav {
+        gap: 15px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .audit-page {
+        padding: 25px;
+    }
+
+    .top-header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .top-header nav {
+        flex-wrap: wrap;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+}

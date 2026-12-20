@@ -1,0 +1,470 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: #10243e;
+
+    background: #f4f8fc;
+
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.site-header {
+    background: white;
+
+    border-bottom: 1px solid #e2e8ef;
+}
+
+.navbar {
+    width: 92%;
+
+    max-width: 1200px;
+
+    min-height: 74px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.logo {
+    color: #174d84;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #26394f;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #3158c9;
+}
+
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+.login-page {
+    min-height: calc(100vh - 160px);
+
+    padding: 80px 5%;
+}
+
+.login-layout {
+    width: 92%;
+
+    max-width: 1050px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+
+/* ==========================================
+   INTRO
+========================================== */
+
+.login-intro {
+    max-width: 500px;
+}
+
+.eyebrow {
+    color: #3158c9;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.login-intro h1 {
+    margin: 14px 0 18px;
+
+    font-size: 56px;
+
+    line-height: 1.05;
+
+    letter-spacing: -1.5px;
+}
+
+.login-intro > p {
+    color: #66788c;
+
+    font-size: 17px;
+}
+
+.platform-points {
+    margin-top: 35px;
+
+    display: grid;
+
+    gap: 22px;
+}
+
+.platform-points > div {
+    display: flex;
+
+    gap: 15px;
+
+    align-items: flex-start;
+}
+
+.platform-points > div > span {
+    width: 43px;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: white;
+
+    border-radius: 9px;
+
+    box-shadow:
+        0 5px 15px rgba(20,50,80,0.08);
+}
+
+.platform-points strong {
+    display: block;
+
+    margin-bottom: 2px;
+}
+
+.platform-points p {
+    margin: 0;
+
+    color: #718196;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   LOGIN CARD
+========================================== */
+
+.login-card {
+    padding: 36px;
+
+    background: white;
+
+    border: 1px solid #dce4ed;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 20px 50px rgba(20,50,80,0.10);
+}
+
+.card-header {
+    margin-bottom: 28px;
+
+    text-align: center;
+}
+
+.login-icon {
+    width: 52px;
+
+    height: 52px;
+
+    margin: auto auto 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #edf3ff;
+
+    border-radius: 11px;
+
+    font-size: 25px;
+}
+
+.card-header h2 {
+    margin: 0 0 4px;
+
+    font-size: 28px;
+}
+
+.card-header p {
+    margin: 0;
+
+    color: #748398;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #cfd9e4;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #172c43;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #3158c9;
+
+    box-shadow:
+        0 0 0 3px rgba(49,88,201,.10);
+}
+
+
+/* ==========================================
+   OPTIONS
+========================================== */
+
+.form-options {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 4px 0 22px;
+
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #64768a;
+}
+
+.form-options a {
+    color: #3158c9;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.login-button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #3158c9;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #2749aa;
+}
+
+.login-message {
+    min-height: 20px;
+
+    margin: 12px 0 0;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   CREATE ACCOUNT
+========================================== */
+
+.create-account {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e4e9ef;
+
+    color: #718196;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+.create-account a {
+    color: #3158c9;
+
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    padding: 40px 20px;
+
+    background: #0b1b2d;
+
+    color: white;
+
+    text-align: center;
+}
+
+.footer strong {
+    color: #5e8bc0;
+
+    font-size: 22px;
+
+    letter-spacing: 1px;
+}
+
+.footer p {
+    color: #aebdcc;
+
+    font-size: 12px;
+}
+
+.footer span {
+    color: #778a9e;
+
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .login-layout {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .login-intro {
+        max-width: none;
+    }
+
+    .login-intro h1 {
+        font-size: 45px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .login-page {
+        padding: 50px 5%;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+
+}

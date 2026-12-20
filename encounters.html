@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Assure Med - Encounters</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="encounters.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ASSURE MED
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="dashboard.html">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="patients.html">
+                    Patient Management
+                </a>
+            </li>
+
+            <li>
+                <a href="encounters.html">
+                    Encounters
+                </a>
+            </li>
+
+            <li>
+                <a href="claims-center.html">
+                    Claims Center
+                </a>
+            </li>
+
+        </ul>
+
+        <button class="demo-btn">
+            + New Encounter
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main class="encounter-page">
+
+    <section class="page-header">
+
+        <div>
+
+            <h1>
+                Encounter Management
+            </h1>
+
+            <p>
+                Create and manage patient encounters,
+                diagnoses, procedures, and charges.
+            </p>
+
+        </div>
+
+        <button
+            class="primary"
+            id="newEncounterBtn">
+
+            + New Encounter
+
+        </button>
+
+    </section>
+
+
+    <section class="search-card">
+
+        <input
+            type="text"
+            id="encounterSearch"
+            placeholder="Search by patient, provider, or date...">
+
+    </section>
+
+
+    <section class="encounter-card">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Encounters
+                </h2>
+
+                <p id="encounterCount">
+                    0 encounters
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Patient
+                        </th>
+
+                        <th>
+                            Date of Service
+                        </th>
+
+                        <th>
+                            Provider
+                        </th>
+
+                        <th>
+                            Visit Type
+                        </th>
+
+                        <th>
+                            CPT
+                        </th>
+
+                        <th>
+                            Charge
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="encounterTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEW ENCOUNTER FORM -->
+
+    <section
+    class="form-card"
+    id="encounterForm"
+    style="display:none;">
+
+    <div class="section-header">
+
+        <div>
+            <h2>New Encounter</h2>
+
+            <p>
+                Enter the details for the patient visit.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="closeEncounterBtn"
+            class="close-btn"
+            aria-label="Close encounter form">
+            × Close
+        </button>
+
+    </div>
+
+        <form id="newEncounterForm">
+
+            <div id="patientSummary" class="patient-summary">
+
+    <h3>Patient & Insurance Information</h3>
+
+    <p>
+        Select a patient to view their information.
+    </p>
+
+</div>
+
+         <div class="form-grid">
+
+
+                <div class="form-group">
+
+    <label for="patientSelect">
+        Patient
+    </label>
+
+    <select id="patientSelect" required>
+
+        <option value="">
+            Select a patient
+        </option>
+
+    </select>
+
+</div>
+
+
+                <div class="form-group">
+
+                    <label for="serviceDate">
+                        Date of Service
+                    </label>
+
+                    <input
+                        type="date"
+                        id="serviceDate"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="provider">
+                        Provider
+                    </label>
+
+                    <input
+                        type="text"
+                        id="provider"
+                        placeholder="Provider name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="visitType">
+                        Visit Type
+                    </label>
+
+                    <select
+                        id="visitType"
+                        required>
+
+                        <option value="">
+                            Select visit type
+                        </option>
+
+                        <option value="Office Visit">
+                            Office Visit
+                        </option>
+
+                        <option value="Telehealth">
+                            Telehealth
+                        </option>
+
+                        <option value="Initial Visit">
+                            Initial Visit
+                        </option>
+
+                        <option value="Follow-Up">
+                            Follow-Up
+                        </option>
+
+                        <option value="Psychotherapy">
+                            Psychotherapy
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="diagnosis">
+                        Diagnosis / ICD-10
+                    </label>
+
+                    <input
+                        type="text"
+                        id="diagnosis"
+                        placeholder="Example: F41.1 - Generalized anxiety disorder">
+
+                </div>
+
+
+               <div class="form-group">
+
+    <label for="cpt">
+        CPT / Procedure Code
+    </label>
+
+    <input
+        type="text"
+        id="cpt"
+        placeholder="Example: 90834"
+        required>
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="authorizationNumber">
+        Authorization Number
+    </label>
+
+    <input
+        type="text"
+        id="authorizationNumber"
+        placeholder="Enter if applicable">
+
+</div>
+
+<div class="form-group">
+
+    <label for="precertificationNumber">
+        Precertification Number
+    </label>
+
+    <input
+        type="text"
+        id="precertificationNumber"
+        placeholder="Enter if applicable">
+
+</div>
+
+
+<div class="form-group">
+
+    <label for="referralNumber">
+        Referral Number
+    </label>
+
+    <input
+        type="text"
+        id="referralNumber"
+        placeholder="Enter if applicable">
+
+</div>
+
+
+                <div class="form-group">
+
+                    <label for="units">
+                        Units
+                    </label>
+
+                    <input
+                        type="number"
+                        id="units"
+                        min="1"
+                        value="1"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="charge">
+                        Charge
+                    </label>
+
+                    <input
+                        type="number"
+                        id="charge"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="encounterStatus">
+                        Status
+                    </label>
+
+                    <select id="encounterStatus">
+
+                        <option value="Draft">
+                            Draft
+                        </option>
+
+                        <option value="Ready for Coding">
+                            Ready for Coding
+                        </option>
+
+                        <option value="Ready for Claim">
+                            Ready for Claim
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+            <div id="claimGuardPanel" class="claim-guard-panel">
+
+    <div class="claim-guard-header">
+        <div>
+            <h3>🛡️ Assure Med Claim Guard</h3>
+            <p>
+                Check this encounter for verified claim submission requirements.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="claim-guard-btn"
+            id="runClaimGuardBtn">
+
+            Run Claim Guard
+
+        </button>
+    </div>
+
+
+    <div
+        id="claimGuardResult"
+        class="claim-guard-result">
+
+        <strong>Claim Guard has not been run.</strong>
+
+        <p>
+            Run Claim Guard before submitting the claim.
+        </p>
+
+    </div>
+
+</div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="cancelEncounterBtn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary">
+
+                    Save Encounter
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="claim-rules.js"></script>
+<script src="claim-guard.js"></script>
+<script src="encounters.js"></script>
+
+</body>
+</html>

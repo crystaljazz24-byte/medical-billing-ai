@@ -1,0 +1,265 @@
+.encounter-page {
+    padding: 40px 50px;
+    background: #f4f7fb;
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    color: #0F4C81;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #667085;
+    font-size: 16px;
+}
+
+.search-card,
+.encounter-card,
+.form-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.search-card input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    color: #667085;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f4f7fb;
+    text-align: left;
+    padding: 14px;
+    color: #344054;
+    font-size: 14px;
+}
+
+td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #344054;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.form-group input,
+.form-group select {
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary {
+    background: #4169e1;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.secondary {
+    background: white;
+    color: #4169e1;
+    border: 1px solid #4169e1;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #667085;
+}
+
+.view-btn {
+    border: none;
+    background: #eef4ff;
+    color: #2457d6;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+
+    .encounter-page {
+        padding: 25px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.claim-guard-panel {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+}
+
+.claim-guard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.claim-guard-header h3 {
+    margin: 0 0 6px;
+    color: #0F4C81;
+}
+
+.claim-guard-header p {
+    margin: 0;
+    color: #667085;
+}
+
+.claim-guard-btn {
+    background: #0F4C81;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.claim-guard-btn:hover {
+    background: #083b65;
+}
+
+.claim-guard-result {
+    margin-top: 20px;
+    padding: 18px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.claim-guard-result p {
+    margin-top: 8px;
+    color: #667085;
+}
+
+/* ==========================================
+   ASSURE MED CLAIM GUARD RESULTS
+   ========================================== */
+
+.claim-guard-result {
+    transition: all 0.2s ease;
+}
+
+/* CLAIM BLOCKED */
+
+.claim-guard-result.guard-block {
+    border-left: 5px solid #b42318;
+    background: #fff5f5;
+}
+
+/* HUMAN REVIEW */
+
+.claim-guard-result.guard-review {
+    border-left: 5px solid #f2c94c;
+    background: #fffdf2;
+}
+
+/* CLAIM CLEAR */
+
+.claim-guard-result.guard-clear {
+    border-left: 5px solid #067647;
+    background: #f3fff8;
+}

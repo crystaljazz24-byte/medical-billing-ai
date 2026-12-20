@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Administration | Assure Med</title>
+
+    <link
+        rel="stylesheet"
+        href="administration.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <h1>ASSURE MED</h1>
+
+            <span>Technologies</span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="#">
+                👥 Patient Management
+            </a>
+
+            <a href="#">
+                📅 Scheduling
+            </a>
+
+            <a href="#">
+                🩺 Encounters
+            </a>
+
+            <a href="#">
+                🛡️ Credentialing
+            </a>
+
+            <a href="#">
+                🛡️ Claim Guard
+            </a>
+
+            <a href="claims-center.html">
+    📄 Claims Center
+</a>
+
+            <a href="#">
+                💳 Payment Posting
+            </a>
+
+            <a href="#">
+                🏦 Accounts Receivable
+            </a>
+
+            <a href="#">
+                📈 Revenue Analytics
+            </a>
+
+            <a href="#">
+                📊 Reports
+            </a>
+
+            <a
+                href="administration.html"
+                class="active"
+            >
+                ⚙️ Administration
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-content">
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    ASSURE MED ADMINISTRATION
+                </p>
+
+                <h2>
+                    Practice Administration
+                </h2>
+
+                <p>
+                    Manage your practice, users, providers,
+                    and account access.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             PRACTICE OVERVIEW
+        ======================================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>Practice Overview</h3>
+
+                    <p>
+                        Your Assure Med practice account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="practice-grid">
+
+                <div class="info-card">
+
+                    <span>Practice</span>
+
+                    <strong id="practiceName">
+                        Loading...
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>Practice Type</span>
+
+                    <strong id="practiceType">
+                        Loading...
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>Providers</span>
+
+                    <strong id="providerCount">
+                        Loading...
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>Subscription</span>
+
+                    <strong id="planName">
+                        Loading...
+                    </strong>
+
+                    <small id="planStatus">
+                        Loading...
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+          <!-- ======================================
+             USER MANAGEMENT
+        ======================================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Users & Access
+                    </h3>
+
+                    <p>
+                        Manage people who can access this practice.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="addUserButton"
+                >
+                    + Add User
+                </button>
+
+            </div>
+
+
+            <div id="usersContainer">
+
+                <div class="empty-state">
+
+                    No users found.
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+     ADD USER MODAL
+======================================= -->
+
+<div
+    class="admin-modal-overlay"
+    id="addUserModal"
+    hidden
+>
+
+    <div
+        class="admin-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="addUserTitle"
+    >
+
+        <div class="admin-modal-header">
+
+            <div>
+                <p class="section-eyebrow">
+                    USER MANAGEMENT
+                </p>
+
+                <h2 id="addUserTitle">
+                    Add Practice User
+                </h2>
+
+                <p>
+                    Create a user account for this practice.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close-button"
+                id="closeAddUserButton"
+                aria-label="Close add user"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="addUserForm">
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-field">
+
+                    <label for="userFirstName">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userFirstName"
+                        name="firstName"
+                        placeholder="Enter first name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="userLastName">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userLastName"
+                        name="lastName"
+                        placeholder="Enter last name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="userEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="userEmail"
+                        name="email"
+                        placeholder="name@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="userRole">
+                        Role
+                    </label>
+
+                    <select
+                        id="userRole"
+                        name="role"
+                        required
+                    >
+
+                        <option value="">
+                            Select a role
+                        </option>
+
+                        <option value="Administrator">
+                            Administrator
+                        </option>
+
+                        <option value="Physician / Provider">
+                            Physician / Provider
+                        </option>
+
+                        <option value="Billing Manager">
+                            Billing Manager
+                        </option>
+
+                        <option value="Biller / Billing Specialist">
+                            Biller / Billing Specialist
+                        </option>
+
+                        <option value="Front Office / Staff">
+                            Front Office / Staff
+                        </option>
+
+                        <option value="Read Only">
+                            Read Only
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="userStatus">
+                        Status
+                    </label>
+
+                    <select
+                        id="userStatus"
+                        name="status"
+                    >
+
+                        <option value="ACTIVE">
+                            Active
+                        </option>
+
+                        <option value="INACTIVE">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-admin-button"
+                    id="cancelAddUserButton"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Save User
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     EDIT USER MODAL
+======================================= -->
+
+<div
+    class="admin-modal-overlay"
+    id="editUserModal"
+    hidden
+>
+
+    <div
+        class="admin-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editUserTitle"
+    >
+
+        <div class="admin-modal-header">
+
+            <div>
+
+                <p class="section-eyebrow">
+                    USER MANAGEMENT
+                </p>
+
+                <h2 id="editUserTitle">
+                    Edit Practice User
+                </h2>
+
+                <p>
+                    Update this user's practice access and account information.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close-button"
+                id="closeEditUserButton"
+                aria-label="Close edit user"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="editUserForm">
+
+            <!-- Hidden user ID -->
+
+            <input
+                type="hidden"
+                id="editUserId"
+            >
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-field">
+
+                    <label for="editUserFirstName">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editUserFirstName"
+                        name="firstName"
+                        placeholder="Enter first name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="editUserLastName">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="editUserLastName"
+                        name="lastName"
+                        placeholder="Enter last name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="editUserEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="editUserEmail"
+                        name="email"
+                        placeholder="name@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="editUserRole">
+                        Role
+                    </label>
+
+                    <select
+                        id="editUserRole"
+                        name="role"
+                        required
+                    >
+
+                        <option value="">
+                            Select a role
+                        </option>
+
+                        <option value="Administrator">
+                            Administrator
+                        </option>
+
+                        <option value="Physician / Provider">
+                            Physician / Provider
+                        </option>
+
+                        <option value="Billing Manager">
+                            Billing Manager
+                        </option>
+
+                        <option value="Biller / Billing Specialist">
+                            Biller / Billing Specialist
+                        </option>
+
+                        <option value="Front Office / Staff">
+                            Front Office / Staff
+                        </option>
+
+                        <option value="Read Only">
+                            Read Only
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="admin-form-field">
+
+                    <label for="editUserStatus">
+                        Status
+                    </label>
+
+                    <select
+                        id="editUserStatus"
+                        name="status"
+                    >
+
+                        <option value="ACTIVE">
+                            Active
+                        </option>
+
+                        <option value="INACTIVE">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-admin-button"
+                    id="cancelEditUserButton"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+        <!-- ======================================
+             PROVIDER MANAGEMENT
+        ======================================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Providers
+                    </h3>
+
+                    <p>
+                        Manage physicians, therapists,
+                        and other clinical providers.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="addProviderButton"
+                >
+                    + Add Provider
+                </button>
+
+            </div>
+
+
+            <div id="providersContainer">
+
+                <div class="empty-state">
+
+                    No providers have been added yet.
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+     ADD PROVIDER MODAL
+======================================= -->
+
+<div
+    class="admin-modal-overlay"
+    id="addProviderModal"
+    hidden
+>
+
+    <div
+        class="admin-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="addProviderTitle"
+    >
+
+        <div class="admin-modal-header">
+
+            <div>
+
+                <p class="section-eyebrow">
+                    PROVIDER MANAGEMENT
+                </p>
+
+                <h2 id="addProviderTitle">
+                    Add Practice Provider
+                </h2>
+
+                <p>
+                    Add a clinical provider to this practice.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="modal-close-button"
+                id="closeAddProviderButton"
+                aria-label="Close add provider"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="addProviderForm">
+
+            <div class="admin-form-grid">
+
+                <!-- FIRST NAME -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerFirstName">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="providerFirstName"
+                        name="firstName"
+                        placeholder="Enter first name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LAST NAME -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerLastName">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="providerLastName"
+                        name="lastName"
+                        placeholder="Enter last name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CREDENTIALS -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerCredentials">
+                        Credentials
+                    </label>
+
+                    <select
+                        id="providerCredentials"
+                        name="credentials"
+                        required
+                    >
+
+                        <option value="">
+                            Select credentials
+                        </option>
+
+                        <option value="MD">
+                            MD
+                        </option>
+
+                        <option value="DO">
+                            DO
+                        </option>
+
+                        <option value="NP">
+                            NP
+                        </option>
+
+                        <option value="PA">
+                            PA
+                        </option>
+
+                        <option value="LCSW">
+                            LCSW
+                        </option>
+
+                        <option value="LPC">
+                            LPC
+                        </option>
+
+                        <option value="LMFT">
+                            LMFT
+                        </option>
+
+                        <option value="PhD">
+                            PhD
+                        </option>
+
+                        <option value="PsyD">
+                            PsyD
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SPECIALTY -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerSpecialty">
+                        Specialty
+                    </label>
+
+                    <input
+                        type="text"
+                        id="providerSpecialty"
+                        name="specialty"
+                        placeholder="Behavioral Health"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- NPI -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerNPI">
+                        NPI
+                    </label>
+
+                    <input
+                        type="text"
+                        id="providerNPI"
+                        name="npi"
+                        inputmode="numeric"
+                        maxlength="10"
+                        placeholder="10-digit NPI"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerStatus">
+                        Status
+                    </label>
+
+                    <select
+                        id="providerStatus"
+                        name="status"
+                    >
+
+                        <option value="ACTIVE">
+                            Active
+                        </option>
+
+                        <option value="INACTIVE">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- EFFECTIVE DATE -->
+
+                <div class="admin-form-field">
+
+                    <label for="providerEffectiveDate">
+                        Effective Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="providerEffectiveDate"
+                        name="effectiveDate"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-admin-button"
+                    id="cancelAddProviderButton"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Save Provider
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+        <!-- ======================================
+             SUPPORT / AUDIT
+        ======================================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h3>
+                        Account Activity
+                    </h3>
+
+                    <p>
+                        Review important activity within
+                        the practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="activityContainer">
+
+                <div class="activity-row">
+
+                    <span>
+                        System
+                    </span>
+
+                    <strong>
+                        Administration module initialized
+                    </strong>
+
+                    <small>
+                        Current session
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SYSTEM HEALTH -->
+
+<section class="admin-section">
+
+    <div class="section-header">
+
+        <div>
+            <p class="section-eyebrow">
+                SYSTEM MONITORING
+            </p>
+
+            <h2>
+                System Health
+            </h2>
+
+            <p>
+                Monitor the core Assure Med platform services.
+            </p>
+        </div>
+
+        <div class="system-status-badge" id="overallSystemStatus">
+            Checking...
+        </div>
+
+    </div>
+
+
+    <div class="health-grid">
+
+        <div class="health-card">
+
+            <div class="health-card-top">
+                <h3>Application</h3>
+                <span class="health-indicator" id="healthApplication">
+                    Checking
+                </span>
+            </div>
+
+            <p>
+                Assure Med application interface.
+            </p>
+
+        </div>
+
+
+        <div class="health-card">
+
+            <div class="health-card-top">
+                <h3>Practice Data</h3>
+                <span class="health-indicator" id="healthPractice">
+                    Checking
+                </span>
+            </div>
+
+            <p>
+                Practice configuration and account data.
+            </p>
+
+        </div>
+
+
+        <div class="health-card">
+
+            <div class="health-card-top">
+                <h3>Authentication</h3>
+                <span class="health-indicator" id="healthAuthentication">
+                    Checking
+                </span>
+            </div>
+
+            <p>
+                Practice sign-in and account access.
+            </p>
+
+        </div>
+
+
+        <div class="health-card">
+
+            <div class="health-card-top">
+                <h3>Claims</h3>
+                <span class="health-indicator" id="healthClaims">
+                    Checking
+                </span>
+            </div>
+
+            <p>
+                Claim workflow and validation services.
+            </p>
+
+        </div>
+
+
+        <div class="health-card">
+
+            <div class="health-card-top">
+                <h3>Payments</h3>
+                <span class="health-indicator" id="healthPayments">
+                    Checking
+                </span>
+            </div>
+
+            <p>
+                Payment posting and collection workflows.
+            </p>
+
+        </div>
+
+
+        <div class="health-card">
+
+            <div class="health-card-top">
+                <h3>Reporting</h3>
+                <span class="health-indicator" id="healthReporting">
+                    Checking
+                </span>
+            </div>
+
+            <p>
+                Revenue reporting and analytics.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TROUBLESHOOTING & ACTIVITY -->
+
+<section class="admin-section">
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="section-eyebrow">
+                TROUBLESHOOTING
+            </p>
+
+            <h2>
+                Activity & Troubleshooting
+            </h2>
+
+            <p>
+                Review system events and diagnostic activity
+                within the Assure Med platform.
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="secondary-admin-button"
+            id="runDiagnosticsButton"
+        >
+            Run Diagnostics
+        </button>
+
+    </div>
+
+
+    <div class="troubleshooting-summary">
+
+        <div class="troubleshooting-stat">
+
+            <span>
+                Events
+            </span>
+
+            <strong id="totalLogEvents">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="troubleshooting-stat">
+
+            <span>
+                Warnings
+            </span>
+
+            <strong id="warningLogEvents">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="troubleshooting-stat">
+
+            <span>
+                Errors
+            </span>
+
+            <strong id="errorLogEvents">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="troubleshooting-stat">
+
+            <span>
+                Last Diagnostic
+            </span>
+
+            <strong id="lastDiagnostic">
+                Not run
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="troubleshooting-panel">
+
+        <div class="troubleshooting-panel-header">
+
+            <div>
+
+                <h3>
+                    System Activity
+                </h3>
+
+                <p>
+                    Recent platform events and diagnostic results.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="troubleshooting-filters">
+
+    <div class="filter-group">
+
+        <label for="troubleshootingSearch">
+            Search
+        </label>
+
+        <input
+            type="search"
+            id="troubleshootingSearch"
+            placeholder="Search events or reference IDs..."
+        >
+
+    </div>
+
+
+    <div class="filter-group">
+
+        <label for="troubleshootingModuleFilter">
+            Module
+        </label>
+
+        <select id="troubleshootingModuleFilter">
+
+            <option value="ALL">
+                All Modules
+            </option>
+
+            <option value="Application">
+                Application
+            </option>
+
+            <option value="Practice Data">
+                Practice Data
+            </option>
+
+            <option value="Authentication">
+                Authentication
+            </option>
+
+            <option value="Claims">
+                Claims
+            </option>
+
+            <option value="Payments">
+                Payments
+            </option>
+
+            <option value="Reporting">
+                Reporting
+            </option>
+
+            <option value="Diagnostics">
+                Diagnostics
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="filter-group">
+
+        <label for="troubleshootingStatusFilter">
+            Status
+        </label>
+
+        <select id="troubleshootingStatusFilter">
+
+            <option value="ALL">
+                All Statuses
+            </option>
+
+            <option value="SUCCESS">
+                Success
+            </option>
+
+            <option value="WARNING">
+                Warning
+            </option>
+
+            <option value="ERROR">
+                Error
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="clear-filters-button"
+        id="clearTroubleshootingFilters"
+    >
+        Clear Filters
+    </button>
+
+</div>
+
+
+        <div
+            id="troubleshootingLogContainer"
+            class="troubleshooting-log-container"
+        >
+
+            <div class="empty-state">
+                No troubleshooting events recorded yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TROUBLESHOOTING EVENT DETAILS -->
+
+<div
+    class="event-modal-overlay"
+    id="eventDetailsModal"
+    hidden
+>
+
+    <div
+        class="event-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="eventDetailsTitle"
+    >
+
+        <div class="event-modal-header">
+
+            <div>
+
+                <p class="section-eyebrow">
+                    TROUBLESHOOTING EVENT
+                </p>
+
+                <h2 id="eventDetailsTitle">
+                    Event Details
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="modal-close-button"
+                id="closeEventDetailsButton"
+                aria-label="Close event details"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="event-details-grid">
+
+            <div class="event-detail-item">
+
+                <span>
+                    Reference ID
+                </span>
+
+                <strong id="eventReference">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="event-detail-item">
+
+                <span>
+                    Module
+                </span>
+
+                <strong id="eventModule">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="event-detail-item">
+
+                <span>
+                    Status
+                </span>
+
+                <strong id="eventStatus">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="event-detail-item">
+
+                <span>
+                    Timestamp
+                </span>
+
+                <strong id="eventTimestamp">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="event-detail-description">
+
+            <span>
+                Event
+            </span>
+
+            <p id="eventDescription">
+                —
+            </p>
+
+        </div>
+
+
+        <div class="event-detail-description">
+
+            <span>
+                Practice
+            </span>
+
+            <p id="eventPractice">
+                —
+            </p>
+
+        </div>
+
+
+        <div class="resolution-section">
+
+            <div class="resolution-header">
+
+                <div>
+
+                    <span>
+                        Resolution
+                    </span>
+
+                    <strong id="eventResolutionStatus">
+                        Open
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <label for="eventResolutionNotes">
+                Support / Resolution Notes
+            </label>
+
+            <textarea
+                id="eventResolutionNotes"
+                rows="4"
+                placeholder="Enter troubleshooting notes or resolution details..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="event-modal-actions">
+
+            <button
+                type="button"
+                class="secondary-admin-button"
+                id="cancelEventDetailsButton"
+            >
+                Close
+            </button>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="resolveEventButton"
+            >
+                Mark Resolved
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </main>
+
+</div>
+
+
+<script src="administration.js"></script>
+
+</body>
+
+</html>
