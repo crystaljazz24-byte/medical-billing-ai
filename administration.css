@@ -1144,3 +1144,102 @@ body {
     }
 
 }
+
+/* USER & PROVIDER MANAGEMENT STYLING */
+
+.user-management-row,
+#providersContainer .activity-row {
+    display: grid;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.user-management-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+#providersContainer .activity-row {
+    grid-template-columns: 90px minmax(0, 1fr) 100px auto;
+}
+
+.user-management-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.user-management-name {
+    font-weight: 700;
+    color: #172b45;
+}
+
+.user-management-email {
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.user-management-role {
+    color: #475569;
+    font-size: 13px;
+}
+
+.user-management-status {
+    white-space: nowrap;
+}
+
+.user-status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-status-badge.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.user-management-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-edit-button,
+.provider-edit-button {
+    padding: 9px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172b45;
+    cursor: pointer;
+}
+
+.user-edit-button:hover,
+.provider-edit-button:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 650px) {
+    .user-management-row,
+    #providersContainer .activity-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .user-management-actions {
+        justify-content: flex-start;
+    }
+}
