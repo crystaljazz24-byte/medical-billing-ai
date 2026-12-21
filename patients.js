@@ -6,6 +6,8 @@ let patients = JSON.parse(
     localStorage.getItem("assureMedPatients")
 ) || [];
 
+let editingPatientId = null;
+
 const newPatientBtn =
     document.getElementById("newPatientBtn");
 
@@ -20,6 +22,12 @@ const cancelPatient =
 
 const patientForm =
     document.getElementById("patientForm");
+
+    const patientFormTitle =
+    document.getElementById("patientFormTitle");
+
+const savePatientBtn =
+    document.getElementById("savePatientBtn");
 
 const patientTableBody =
     document.getElementById("patientTableBody");
@@ -65,6 +73,12 @@ function closeForm() {
 
     patientForm.reset();
 
+    editingPatientId = null;
+
+    patientFormTitle.textContent = "Add New Patient";
+
+    savePatientBtn.textContent = "Save Patient";
+
 }
 
 closePatientForm.addEventListener(
@@ -78,8 +92,10 @@ cancelPatient.addEventListener(
 );
 
 
+
+
 // ==========================================
-// SAVE PATIENT
+// SAVE OR UPDATE PATIENT
 // ==========================================
 
 patientForm.addEventListener(
@@ -88,78 +104,105 @@ patientForm.addEventListener(
 
         event.preventDefault();
 
-       const patient = {
+        const patientData = {
 
-    id: Date.now(),
+            firstName:
+                document.getElementById("firstName").value.trim(),
 
-    firstName:
-        document.getElementById("firstName").value.trim(),
+            lastName:
+                document.getElementById("lastName").value.trim(),
 
-    lastName:
-        document.getElementById("lastName").value.trim(),
+            dob:
+                document.getElementById("dob").value,
 
-    dob:
-        document.getElementById("dob").value,
+            insurance:
+                document.getElementById("insurance").value.trim(),
 
-    insurance:
-        document.getElementById("insurance").value.trim(),
+            memberId:
+                document.getElementById("memberId").value.trim(),
 
-    memberId:
-        document.getElementById("memberId").value.trim(),
+            groupNumber:
+                document.getElementById("groupNumber").value.trim(),
 
-    groupNumber:
-        document.getElementById("groupNumber").value.trim(),
+            relationship:
+                document.getElementById("relationship").value,
 
-    relationship:
-        document.getElementById("relationship").value,
+            effectiveDate:
+                document.getElementById("effectiveDate").value,
 
-    effectiveDate:
-        document.getElementById("effectiveDate").value,
+            payerPhone:
+                document.getElementById("payerPhone").value.trim(),
 
-    payerPhone:
-        document.getElementById("payerPhone").value.trim(),
+            eligibilityStatus:
+                document.getElementById("eligibilityStatus").value,
 
-        eligibilityStatus:
-    document.getElementById("eligibilityStatus").value,
+            verifiedDate:
+                document.getElementById("verifiedDate").value,
 
-verifiedDate:
-    document.getElementById("verifiedDate").value,
+            terminationDate:
+                document.getElementById("terminationDate").value,
 
-terminationDate:
-    document.getElementById("terminationDate").value,
+            copay:
+                document.getElementById("copay").value,
 
-copay:
-    document.getElementById("copay").value,
+            coinsurance:
+                document.getElementById("coinsurance").value,
 
-coinsurance:
-    document.getElementById("coinsurance").value,
+            deductible:
+                document.getElementById("deductible").value,
 
-deductible:
-    document.getElementById("deductible").value,
+            deductibleRemaining:
+                document.getElementById("deductibleRemaining").value,
 
-deductibleRemaining:
-    document.getElementById("deductibleRemaining").value,
+            eligibilitySource:
+                document.getElementById("eligibilitySource").value,
 
-eligibilitySource:
-    document.getElementById("eligibilitySource").value,
+            phone:
+                document.getElementById("phone").value.trim(),
 
-    phone:
-        document.getElementById("phone").value.trim(),
+            email:
+                document.getElementById("email").value.trim()
 
-    email:
-        document.getElementById("email").value.trim(),
+        };
 
-    status: "Active"
+        if (editingPatientId !== null) {
 
-};
-        patients.push(patient);
+            const index = patients.findIndex(
+                existingPatient =>
+                    String(existingPatient.id) ===
+                    String(editingPatientId)
+            );
 
+            if (index === -1) {
+                alert("Patient record could not be found.");
+                return;
+            }
+
+            const existingPatient = patients[index];
+
+            patients[index] = {
+                ...existingPatient,
+                ...patientData,
+                id: existingPatient.id,
+                status: existingPatient.status || "Active"
+            };
+
+        } else {
+
+            const newPatient = {
+                ...patientData,
+                id: Date.now(),
+                status: "Active"
+            };
+
+            patients.push(newPatient);
+
+        }
 
         localStorage.setItem(
             "assureMedPatients",
             JSON.stringify(patients)
         );
-
 
         closeForm();
 
@@ -167,7 +210,6 @@ eligibilitySource:
 
     }
 );
-
 
 // ==========================================
 // DISPLAY PATIENTS
@@ -289,8 +331,7 @@ function renderPatients(searchTerm = "") {
 
         `;
 
-
-        patientTableBody.appendChild(row);
+                patientTableBody.appendChild(row);
 
     });
 
@@ -537,6 +578,19 @@ function viewPatient(id) {
 
         </div>
 
+       </div>
+
+    <div class="profile-section">
+
+        <button
+            type="button"
+            class="view-btn"
+            onclick="editPatient(${patient.id})">
+
+            Edit Patient
+
+        </button>
+
     </div>
 
 `;
@@ -550,6 +604,57 @@ function viewPatient(id) {
     });
 
 }
+
+
+function editPatient(id) {
+
+    const patient = patients.find(
+        patient => String(patient.id) === String(id)
+    );
+
+    if (!patient) return;
+
+    editingPatientId = patient.id;
+
+    patientFormTitle.textContent = "Edit Patient";
+
+savePatientBtn.textContent = "Update Patient";
+
+    const fields = [
+        "firstName",
+        "lastName",
+        "dob",
+        "insurance",
+        "memberId",
+        "groupNumber",
+        "relationship",
+        "effectiveDate",
+        "payerPhone",
+        "eligibilityStatus",
+        "verifiedDate",
+        "terminationDate",
+        "copay",
+        "coinsurance",
+        "deductible",
+        "deductibleRemaining",
+        "eligibilitySource",
+        "phone",
+        "email"
+    ];
+
+    fields.forEach(field => {
+        document.getElementById(field).value =
+            patient[field] || "";
+    });
+
+    patientDetailsPanel.style.display = "none";
+    patientFormPanel.style.display = "block";
+
+    patientFormPanel.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
 
 
 closePatientDetails.addEventListener(
